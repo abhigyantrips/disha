@@ -13,7 +13,9 @@
 using LayerWindow = LayerShellQt::Window;
 
 DashboardState::DashboardState()
-    : m_display(m_settings.value(QStringLiteral("display")).toString())
+    : m_tickTick(m_settings)
+    , m_googleCalendar(m_settings)
+    , m_display(m_settings.value(QStringLiteral("display")).toString())
     , m_primary(m_settings.value(QStringLiteral("primary"), false).toBool())
     , m_note(m_settings.value(QStringLiteral("note")).toString())
 {
@@ -35,6 +37,8 @@ DashboardState::DashboardState()
     };
     addMode(tr("Idle"), false);
     addMode(tr("Primary"), true);
+    m_tickTick.addTrayMenu(menu);
+    m_googleCalendar.addTrayMenu(menu);
     menu->addSeparator();
     menu->addAction(tr("Quit"), qApp, &QCoreApplication::quit);
     m_tray.setContextMenu(menu);
@@ -88,10 +92,22 @@ void DashboardState::setNote(const QString &note)
     Q_EMIT noteChanged();
 }
 
+TickTick *DashboardState::tickTick()
+{
+    return &m_tickTick;
+}
+
+GoogleCalendar *DashboardState::googleCalendar()
+{
+    return &m_googleCalendar;
+}
+
 void DashboardState::updateClock()
 {
     const auto now = QDateTime::currentDateTime();
     const auto time = now.time();
+    m_tickTick.updateTime(time);
+    m_googleCalendar.updateTime(now);
     const auto locale = QLocale();
     m_timeText = locale.toString(time, QStringLiteral("HH:mm"));
     m_dateText = locale.toString(now.date(), QStringLiteral("dddd, d MMMM yyyy"));

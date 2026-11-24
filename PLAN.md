@@ -19,11 +19,12 @@ Disha is a local dashboard for Arch Linux and KDE Plasma on Wayland. Build it wi
 
 ## Later milestones
 
-- Show read-only TickTick tasks in the left quarter and today's Google Calendar events in the right quarter. Place both panes inside the Primary container, which uses the same outer inset on every edge. Use supported account sign-in in the system browser as needed, persist tokens in KWallet, and cache the last successful fetch. Check TickTick's coverage of Inbox and the user's task view before choosing its integration path.
+- Show read-only TickTick tasks above the sticky note in Primary. Fetch regular task lists and their open tasks through the Open API. Let the user configure a daily local-time window for each list, put active lists first at full opacity, and keep other lists visible at lower opacity. Store the personal API token in KWallet and cache the last complete fetch.
+- Show today's primary Google Calendar in the right quarter of the Primary container. Keep events chronological. Show in-progress events at full opacity and the most recently ended event and next two events at 70%. Mute the other events and show the Google event or calendar color as an accent. Use browser sign-in, persist credentials in KWallet, and cache the last complete fetch.
 
 ## Build and run
 
-On Arch, install the build dependencies with `sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-declarative qt6-wayland layer-shell-qt kstatusnotifieritem libpipewire`. Run these commands from the project directory in your Plasma Wayland session.
+On Arch, install the build dependencies with `sudo pacman -S --needed base-devel cmake ninja qt6-base qt6-declarative qt6-networkauth qt6-wayland layer-shell-qt kstatusnotifieritem kwallet libpipewire`. Run these commands from the project directory in your Plasma Wayland session.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -34,6 +35,22 @@ cmake --build build
 Find **Disha** in Plasma's system tray. The first run follows Plasma's primary output. Choosing a display pins it by Wayland connector name. The clock uses a 24-hour format.
 
 The spectrum uses the default playback device in the running PipeWire session. Anything played through that device, including system sounds, can animate the display.
+
+## Connect TickTick
+
+1. Open **TickTick → Open TickTick Web** from the Disha tray menu. In TickTick Web, create a personal token under **Settings → Account → API Token**.
+2. Choose **TickTick → Connect with API token…** in the Disha tray menu and paste the token into the password field. Unlock KWallet if prompted.
+3. Once your lists appear, open **TickTick → List timings…**. Enable the lists you want to schedule and set their start and end times. Unscheduled lists stay muted. An end earlier than the start crosses midnight, and matching times mean all day.
+
+Disha refreshes tasks every five minutes. Use **TickTick → Refresh tasks** to fetch changes immediately. The dashboard uses the regular lists returned by TickTick's project endpoint. Smart lists such as Today and Inbox have no dedicated pane entries.
+
+## Connect Google Calendar
+
+1. In a Google Cloud project, [enable the Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com). Configure the OAuth consent screen and add your Google account as a test user if the app is in testing.
+2. Create a **Desktop app** OAuth client in [Google Auth Platform](https://console.cloud.google.com/auth/clients) and download its JSON file.
+3. In the Disha tray menu, choose **Google Calendar → Connect or switch account…** and select the JSON. Choose your account in the browser and grant read access. Unlock KWallet if prompted.
+
+Disha shows the primary calendar for the selected account and refreshes every five minutes. Use **Google Calendar → Refresh events** to fetch changes immediately.
 
 ## Milestone 1 verification
 

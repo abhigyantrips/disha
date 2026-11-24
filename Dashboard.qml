@@ -60,6 +60,27 @@ Item {
         anchors.margins: Math.round(root.width * 0.025)
         visible: root.dashboard.primary
 
+        TaskPane {
+            id: taskPane
+
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.bottom: notePanel.top
+            anchors.bottomMargin: 12
+            width: notePanel.width
+            rows: root.dashboard.tickTick.rows
+            status: root.dashboard.tickTick.status
+        }
+
+        CalendarPane {
+            anchors.top: parent.top
+            anchors.right: parent.right
+            anchors.bottom: taskPane.bottom
+            width: taskPane.width
+            rows: root.dashboard.googleCalendar.rows
+            status: root.dashboard.googleCalendar.status
+        }
+
         Rectangle {
             id: notePanel
 

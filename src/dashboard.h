@@ -1,5 +1,8 @@
 #pragma once
 
+#include "googlecalendar.h"
+#include "ticktick.h"
+
 #include <KStatusNotifierItem>
 
 #include <QQmlEngine>
@@ -22,6 +25,8 @@ class DashboardState : public QObject
     Q_PROPERTY(QString timeText READ timeText NOTIFY clockChanged FINAL)
     Q_PROPERTY(QString dateText READ dateText NOTIFY clockChanged FINAL)
     Q_PROPERTY(QString note READ note WRITE setNote NOTIFY noteChanged FINAL)
+    Q_PROPERTY(TickTick *tickTick READ tickTick CONSTANT FINAL)
+    Q_PROPERTY(GoogleCalendar *googleCalendar READ googleCalendar CONSTANT FINAL)
 
 public:
     DashboardState();
@@ -32,6 +37,8 @@ public:
     QString dateText() const;
     QString note() const;
     void setNote(const QString &note);
+    TickTick *tickTick();
+    GoogleCalendar *googleCalendar();
 
 Q_SIGNALS:
     void primaryChanged();
@@ -48,6 +55,8 @@ private:
     void showOnSelectedDisplay();
 
     QSettings m_settings;
+    TickTick m_tickTick;
+    GoogleCalendar m_googleCalendar;
     QString m_display;
     bool m_primary;
     QString m_note;
